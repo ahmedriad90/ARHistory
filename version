@@ -1,0 +1,5 @@
+1.2.16
+md5=cd875495b7a425614f6df5af67e4b384
+- Settings page: dark panel sized to its rows and centred
+- Info panel: title, time and description centred in their bands
+- Look only, no change to the update check
