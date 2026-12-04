@@ -1,0 +1,36 @@
+# ARHistory
+
+Enigma2 plugin: keeps your last zapped channels (5 to 50, default 20) across restarts and shows the History Zap list with a progress bar, a satellite column, the event title and a two-line description. Yellow opens the standard Event information page for the selected channel's current event.
+
+Current version: 1.1.0 (ipk: `enigma2-plugin-extensions-arhistory_1.1.0_all.ipk`)
+
+## Keys on the History Zap page
+- Red: Exit
+- Green: ARHistory settings
+- Yellow: EPG (event information)
+
+## Install
+Both ways need `install.sh`, `version` and the ipk from the root of this repository (branch `main`).
+
+By Telnet (one command, installs the version named in `version`, then restarts the GUI):
+
+    wget -qO- https://raw.githubusercontent.com/ahmedriad90/ARHistory/main/install.sh | sh
+
+By hand: copy the ipk to `/tmp` on the receiver, run `opkg install --force-reinstall --force-overwrite /tmp/enigma2-plugin-extensions-arhistory_1.1.0_all.ipk`, then restart the GUI (`init 4; sleep 2; init 3`).
+
+Settings: Plugins > ARHistory.
+
+## Updates
+When History Zap is opened, ARHistory checks `version` in this repo in the background (8 s timeout, silent when offline, at most once per 10 minutes). If it is newer than the installed version, a Yes/No message appears on screen. Yes downloads the ipk from this repo, checks size (and md5 if the version file has a line `md5=<32 hex>`), installs it with opkg in a Console, then asks to restart the GUI. To release: upload `enigma2-plugin-extensions-arhistory_<ver>_all.ipk` to the repo root, then change the one line in `version`. `install.sh` reads the same file. Versions before 1.1.0 have no updater and need one manual install.
+
+## Compatibility (what was and was not tested)
+- Architecture: all. No dependency on any skin or other plugin. It hooks the image's own History Zap screen (`Screens.ChannelSelection.HistoryZapSelector`). If that screen has another layout than expected, the plugin leaves the stock screen untouched.
+- Skin: if the active skin has a screen named `ARHistoryZapSelector` (the ARBH skin does), that screen is used. Otherwise the plugin uses its built-in layout, generated for 1920x1080 and scaled for 1280x720 (other sizes of at least 1000x560 are scaled the same way; smaller desktops keep the stock screen).
+- Python 2 and 3: code reviewed for syntax that works in both. Compiled and run only under Python 3.10. Not tested under Python 2.
+- Not tested on a real receiver or on any image other than the author's.
+
+## What is inside the ipk
+- `plugin.py`: history file, settings, EPG key
+- `skin_builtin.py`: built-in layout
+- `header.png`, `plugin.png`: icons
+- History file written by the plugin: `/etc/enigma2/arhistory.json` (only while ARHistory is on)
